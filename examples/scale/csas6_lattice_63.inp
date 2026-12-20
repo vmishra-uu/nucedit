@@ -1,0 +1,35 @@
+' KENO-VI lattice with continuous-energy ENDF/B-VIII.0 data (SCALE 6.3)
+=csas6
+uo2 lattice, ce endf/b-viii.0
+ce_v8.0_endf
+read composition
+  uo2   1 den=10.4 1 600 92235 4.95 92238 95.05 end
+  zirc4 2 1 600 end
+  h2o   3 den=0.72 1 575 end
+end composition
+read parameter
+  gen=300 npg=20000 nsk=50 sig=0.0002
+end parameter
+read geometry
+unit 1
+com='pin'
+  cylinder 10 0.4096 2p50
+  cylinder 20 0.4750 2p50
+  cuboid   30 4p0.63 2p50
+  media 1 1 10
+  media 2 1 -10 20
+  media 3 1 -20 30
+  boundary 30
+global unit 2
+  cuboid 10 4p3.78 2p50
+  array 1 10 place 4 4 1 0.63 0.63 0
+  boundary 10
+end geometry
+read array
+  ara=1 nux=6 nuy=6 nuz=1 typ=cuboidal fill 36r1 end fill
+end array
+read bnds
+  all=mirror
+end bnds
+end data
+end

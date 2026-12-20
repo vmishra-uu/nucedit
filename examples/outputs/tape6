@@ -1,0 +1,42 @@
+
+ SOURCES 4C Calculation
+ Neutron Source Magnitudes
+ Title: PuO2 homogeneous mixture - illustrative densities
+
+ Table I
+ =======
+ (alpha,n) Neutron Production by Target Per Source Alpha
+
+ target   target    alpha    alpha       alpha       p(E)        neutrons
+ nuclide  atom frac source   energy      sources/sec/cm^3        /sec/cm^3
+
+   o 17   2.5300E-04 pu238   5.499     4.1201E+08  6.4428E-10  2.6545E-01
+                     pu238   5.456     1.2201E+08  6.3112E-10  7.7004E-02
+                     Total:                                    3.4245E-01
+                     pu239   5.157     3.6604E+10  4.9922E-10  1.8273E+01
+                     pu239   5.144     6.0302E+09  4.9601E-10  2.9910E+00
+                     Total:                                    2.1264E+01
+                     pu240   5.168     5.4410E+09  5.0110E-10  2.7265E+00
+                     Total:                                    2.7265E+00
+          Total (this target):                                 2.4333E+01
+   o 18   1.3330E-03 pu238   5.499     4.1201E+08  1.1211E-08  4.6190E+00
+                     pu238   5.456     1.2201E+08  1.0989E-08  1.3408E+00
+                     Total:                                    5.9598E+00
+                     pu239   5.157     3.6604E+10  7.0118E-09  2.5666E+02
+                     pu239   5.144     6.0302E+09  6.9312E-09  4.1797E+01
+                     Total:                                    2.9846E+02
+                     pu240   5.168     5.4410E+09  7.1310E-09  3.8800E+01
+                     Total:                                    3.8800E+01
+          Total (this target):                                 3.4322E+02
+          Total (all targets):                                 3.6755E+02
+
+ Table II
+ ========
+ Spontaneous Fission Neutron Production
+
+ source   source atom  decay       sf branching   neutrons
+ nuclide  dens /cm^3   constant    fraction       /sec/cm^3
+ pu238    4.9000E+19   2.5046E-10  1.850E-09     5.1401E+01
+ pu239    1.6000E+22   9.1101E-13  3.100E-12     1.2873E+00
+ pu240    6.4000E+21   3.3471E-12  5.700E-08     2.6314E+03
+          Total:                                 2.6841E+03

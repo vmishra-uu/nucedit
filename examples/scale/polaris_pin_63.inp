@@ -1,0 +1,16 @@
+' SCALE 6.3 - Polaris pin cell (check cards vs manual)
+=polaris
+% Starter deck: check card syntax against the Polaris chapter
+system PWR
+title "pin cell"
+lib "v7-56"
+geom pin : ASSM 1 1.26
+comp c1 : UOX 4.5
+mat FUEL.1 : c1 dens=10.26 temp=900
+pin F : 0.4096 0.418 0.475
+      : FUEL.1 GAP.1 CLAD.1
+pinmap
+F
+power 40
+bu 0 1 5 10 20 30
+end

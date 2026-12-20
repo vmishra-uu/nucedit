@@ -1,0 +1,29 @@
+' Two KENO V.a cases and a shell step in one file (SCALE 6.1 style)
+=csas5
+bare sphere r=8.5
+v7-238
+read composition
+ uranium 1 den=18.742 1 293 92234 1.0202 92235 93.7112 92238 5.2686 end
+end composition
+read parameter
+ gen=110 npg=1000 nsk=10
+end parameter
+read geometry
+ sphere 1 1 8.5
+end geometry
+end data
+end
+=csas5
+bare sphere r=9.0
+v7-238
+read composition
+ uranium 1 den=18.742 1 293 92234 1.0202 92235 93.7112 92238 5.2686 end
+end composition
+read geometry
+ sphere 1 1 9.0
+end geometry
+end data
+end
+=shell
+ cp ${TMPDIR}/*.kmt ${RTNDIR}
+end

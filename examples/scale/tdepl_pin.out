@@ -1,0 +1,264 @@
+ *******************************************************************************
+ *                                                                             *
+ *                       SCALE 6.3.1 (synthetic example)                       *
+ *                                -------------                                *
+ *                                                                             *
+ *            SCALE:  A Comprehensive Modeling and Simulation Suite            *
+ *                        Oak Ridge National Laboratory                        *
+ *                                                                             *
+ *******************************************************************************
+      Job Information
+      ---------------
+      Input file name  : tdepl_pin.inp
+      Output file name : tdepl_pin.out
+ *******************************************************************************
+    module t-depl will be called on Fri Dec 18 11:00:00 2026.
+    sequence specification record:=t-depl parm=(centrm)
+Input Data:
+
+      PWR pin cell (synthetic example output)
+      v7.1-252
+************************************************************************************************************************
+*****                                       program verification information                                       *****
+************************************************************************************************************************
+*****program:  t-depl                                                                                              *****
+*****version:  6.3.1                                                                                               *****
+************************************************************************************************************************
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.38664646     Time=     0.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.850000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.386646
+
+  --- Material powers for depletion pass no.   1 (MW/MITHM) ---
+       Time =     0.00 days (  0.000 y), Burnup =    0.000     GWd/MTIHM, Transport k= 1.3866
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.37813731     Time=     0.50d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.849920
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.378137
+
+  --- Material powers for depletion pass no.   2 (MW/MITHM) ---
+       Time =     0.50 days (  0.001 y), Burnup =    0.020     GWd/MTIHM, Transport k= 1.3781
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.33842474     Time=    10.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.848400
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.338425
+
+  --- Material powers for depletion pass no.   3 (MW/MITHM) ---
+       Time =    10.00 days (  0.027 y), Burnup =    0.400     GWd/MTIHM, Transport k= 1.3384
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.32089882     Time=    50.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.842000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.320899
+
+  --- Material powers for depletion pass no.   4 (MW/MITHM) ---
+       Time =    50.00 days (  0.137 y), Burnup =    2.000     GWd/MTIHM, Transport k= 1.3209
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.30064099     Time=   100.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.834000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.300641
+
+  --- Material powers for depletion pass no.   5 (MW/MITHM) ---
+       Time =   100.00 days (  0.274 y), Burnup =    4.000     GWd/MTIHM, Transport k= 1.3006
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.28093461     Time=   150.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.826000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.280935
+
+  --- Material powers for depletion pass no.   6 (MW/MITHM) ---
+       Time =   150.00 days (  0.411 y), Burnup =    6.000     GWd/MTIHM, Transport k= 1.2809
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.25972902     Time=   200.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.818000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.259729
+
+  --- Material powers for depletion pass no.   7 (MW/MITHM) ---
+       Time =   200.00 days (  0.548 y), Burnup =    8.000     GWd/MTIHM, Transport k= 1.2597
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.23971194     Time=   250.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.810000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.239712
+
+  --- Material powers for depletion pass no.   8 (MW/MITHM) ---
+       Time =   250.00 days (  0.684 y), Burnup =   10.000     GWd/MTIHM, Transport k= 1.2397
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.21910658     Time=   300.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.802000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.219107
+
+  --- Material powers for depletion pass no.   9 (MW/MITHM) ---
+       Time =   300.00 days (  0.821 y), Burnup =   12.000     GWd/MTIHM, Transport k= 1.2191
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.19877895     Time=   350.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.794000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.198779
+
+  --- Material powers for depletion pass no.  10 (MW/MITHM) ---
+       Time =   350.00 days (  0.958 y), Burnup =   14.000     GWd/MTIHM, Transport k= 1.1988
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.17820402     Time=   400.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.786000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.178204
+
+  --- Material powers for depletion pass no.  11 (MW/MITHM) ---
+       Time =   400.00 days (  1.095 y), Burnup =   16.000     GWd/MTIHM, Transport k= 1.1782
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.15753757     Time=   450.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.778000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.157538
+
+  --- Material powers for depletion pass no.  12 (MW/MITHM) ---
+       Time =   450.00 days (  1.232 y), Burnup =   18.000     GWd/MTIHM, Transport k= 1.1575
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.13740365     Time=   500.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.770000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.137404
+
+  --- Material powers for depletion pass no.  13 (MW/MITHM) ---
+       Time =   500.00 days (  1.369 y), Burnup =   20.000     GWd/MTIHM, Transport k= 1.1374
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.11636875     Time=   550.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.762000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.116369
+
+  --- Material powers for depletion pass no.  14 (MW/MITHM) ---
+       Time =   550.00 days (  1.506 y), Burnup =   22.000     GWd/MTIHM, Transport k= 1.1164
+
+ Outer iteration converged after 41 iterations.
+ k-eff =       1.09687255     Time=   600.00d Nominal conditions
+
+   Four-Factor Estimate of k-infinity.  Fast/Thermal boundary:   0.6250 eV
+      Fiss. neutrons/thermal abs. (eta):          1.754000
+      Thermal utilization (f):                    0.905120
+      Resonance Escape probability (p):           0.701233
+      Fast-fission factor (epsilon):              1.181190
+                                            --------------
+      Infinite neutron multiplication             1.096873
+
+  --- Material powers for depletion pass no.  15 (MW/MITHM) ---
+       Time =   600.00 days (  1.643 y), Burnup =   24.000     GWd/MTIHM, Transport k= 1.0969
+
+ *** Warning: The following mixture(s), specified in newt material list, ***
+ *** are not used in the newt geometry: 5                                ***
+Sequence T-Depl is finished. completion code 0.
+
+####################################################################################################################################
+#                                                      Nuclide/element Tables                                                      #
+####################################################################################################################################
+
+            | nuclide concentrations
+            | time: days
+     at/bcm |    0.00e+00d      10.00d     100.00d     200.00d     300.00d     400.00d     500.00d     600.00d
+------------+------------------------------------------------------------------------------------------------
+       u235 |  1.0500e-03  1.0342e-03  9.0194e-04  7.7475e-04  6.6550e-04  5.7166e-04  4.9105e-04  4.2181e-04
+       u238 |  2.2100e-02  2.2099e-02  2.2092e-02  2.2084e-02  2.2077e-02  2.2070e-02  2.2065e-02  2.2060e-02
+      pu239 |  1.0000e-20  8.3664e-08  8.0640e-07  1.5456e-06  2.2176e-06  2.8224e-06  3.3600e-06  3.8304e-06
+      pu240 |  1.0000e-20  1.1952e-08  1.1520e-07  2.2080e-07  3.1680e-07  4.0320e-07  4.8000e-07  5.4720e-07
+      pu241 |  1.0000e-20  5.5776e-09  5.3760e-08  1.0304e-07  1.4784e-07  1.8816e-07  2.2400e-07  2.5536e-07
+      xe135 |  1.0000e-20  9.1000e-09  9.1000e-09  9.1000e-09  9.1000e-09  9.1000e-09  9.1000e-09  9.1000e-09
+      sm149 |  1.0000e-20  2.2120e-08  9.1792e-08  9.9326e-08  9.9945e-08  9.9995e-08  1.0000e-07  1.0000e-07
+      cs137 |  1.0000e-20  4.3824e-08  4.2240e-07  8.0960e-07  1.1616e-06  1.4784e-06  1.7600e-06  2.0064e-06
+        o16 |  4.5700e-02  4.5700e-02  4.5700e-02  4.5700e-02  4.5700e-02  4.5700e-02  4.5700e-02  4.5700e-02
+
+    SCALE is finished on Fri Dec 18 11:42:10 2026.
+-------------------------- Summary --------------------------
+t-depl finished. used 2530.2 seconds.
+SCALE driver required a maximum of 1210.4 MiB of RAM.
+------------------------ End Summary ------------------------

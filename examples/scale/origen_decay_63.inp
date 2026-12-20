@@ -1,0 +1,11 @@
+' Decay of 1 g of Cs-137 and Co-60 (ORIGEN, SCALE 6.2+ block input)
+=origen
+case(decay){
+    lib{ file="end7dec" }
+    % starting material
+    mat{ iso=[cs-137=1.0 co-60=1.0] units="grams" }
+    time{ t=[1 10 100 1000 3650] units="days" }
+    print{ nuc{ units=["curies"] total=yes } }
+    save{ file="decay.f71" steps=all }
+}
+end

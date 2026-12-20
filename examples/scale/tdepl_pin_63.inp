@@ -1,0 +1,50 @@
+' SCALE 6.3 - T-DEPL pin-cell depletion (TRITON/NEWT)
+=t-depl parm=(centrm)
+PWR pin cell
+v7.1-252
+read alias
+  $fuel 1 end
+end alias
+read composition
+  uo2   $fuel 0.95 900 92235 4.5 92238 95.5 end
+  zirc4 2 1 600 end
+  h2o   3 den=0.72 1 575 end
+  he-4  4 0 2.4e-5 600 end
+end composition
+read celldata
+  latticecell squarepitch pitch=1.26 3 fuelr=0.4096 $fuel gapr=0.418 4 cladr=0.475 2 end
+end celldata
+read depletion
+  $fuel
+end depletion
+read burndata
+  power=40 burn=300 down=0 nlib=10 end
+end burndata
+read model
+pin cell
+read parameter
+  drawit=yes echo=yes solntype=keff
+end parameter
+read materials
+  mix=1 pn=1 com='fuel' end
+  mix=2 pn=1 com='clad' end
+  mix=3 pn=2 com='water' end
+  mix=4 pn=0 com='gap' end
+end materials
+read geometry
+global unit 1
+  cylinder 10 0.4096 sides=16
+  cylinder 20 0.418 sides=16
+  cylinder 30 0.475 sides=16
+  cuboid 40 4p0.63
+  media 1 1 10
+  media 4 1 -10 20
+  media 2 1 -20 30
+  media 3 1 -30 40
+  boundary 40 4 4
+end geometry
+read bounds
+  all=mirror
+end bounds
+end model
+end

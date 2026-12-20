@@ -1,0 +1,51 @@
+set title "PWR pin cell, 4.5 wt% UO2"
+
+% ---------------------------------------------------------------- materials
+% Adjust library suffixes (.09c/.06c) and thermal tables to your xsdata.
+mat fuel -10.4 burn 1 rgb 220 60 60
+ 92235.09c  -0.03967
+ 92238.09c  -0.84181
+  8016.09c  -0.11852
+
+mat zirc -6.55 rgb 150 150 150
+ 40090.06c   0.5145
+ 40091.06c   0.1122
+ 40092.06c   0.1715
+ 40094.06c   0.1738
+ 40096.06c   0.0280
+
+mat water -0.72 moder lwtr 1001 rgb 120 160 240
+  1001.06c   2.0
+  8016.06c   1.0
+
+therm lwtr lwj3.11t
+
+% ---------------------------------------------------------------- geometry
+pin p1
+fuel   0.4096
+void   0.4180
+zirc   0.4750
+water
+
+surf cellb sqc 0.0 0.0 0.63
+
+cell c_in  0 fill p1  -cellb
+cell c_out 0 outside   cellb
+
+set bc 2
+
+% ---------------------------------------------------------------- run
+set pop 10000 150 50
+set acelib "/path/to/sss_endfb7u.xsdata"
+set declib "/path/to/sss_endfb7.dec"
+set nfylib "/path/to/sss_endfb7.nfy"
+set mvol fuel 0 0.52707
+set powdens 38.0E-3
+set gcu -1
+set inventory 922350 922380 942390 942410 551370 541350
+
+dep daytot 1 5 10 30 60 120 240 360
+
+% ---------------------------------------------------------------- detectors
+ene eg 3 100 1E-11 20.0
+det flux n de eg dc c_in

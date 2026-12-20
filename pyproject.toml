@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nucedit"
+version = "0.1.0"
+description = "Sublime-style editor for Serpent, MCNP, OpenMC, SCALE and SOURCES-4C inputs and outputs, with card reference lookup"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["PyQt6>=6.4"]
+keywords = ["Serpent", "MCNP", "OpenMC", "SCALE", "SOURCES-4C", "Monte Carlo", "neutronics", "editor"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Text Editors",
+]
+
+[project.scripts]
+nucedit = "nucedit.app:main"
+
+[tool.setuptools.packages.find]
+include = ["nucedit*"]
+
+[tool.setuptools.package-data]
+nucedit = ["resources/*.svg", "resources/*.png", "resources/*.icns", "resources/*.ico"]

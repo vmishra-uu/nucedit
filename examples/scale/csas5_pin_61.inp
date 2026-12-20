@@ -1,0 +1,33 @@
+' 3x3 array of UO2 pins in water - KENO V.a, SCALE 6.1 libraries
+=csas5
+3x3 uo2 pin array, water reflected
+v7-238
+read composition
+  uo2   1 0.95 293 92235 4.5 92238 95.5 end
+  zirc4 2 1    293 end
+  h2o   3 1    293 end
+end composition
+read parameter
+  gen=250 npg=5000 nsk=50 htm=no
+end parameter
+read geometry
+unit 1
+com='fuel pin cell'
+  cylinder 1 1 0.4096 2p50
+  cylinder 0 1 0.4180 2p50
+  cylinder 2 1 0.4750 2p50
+  cuboid   3 1 4p0.63 2p50
+global unit 2
+com='array in a water box'
+  array 1 -1.89 -1.89 -50
+  cuboid 3 1 4p20 2p70
+end geometry
+read array
+  ara=1 nux=3 nuy=3 nuz=1
+  fill 9r1 end fill
+end array
+read bnds
+  all=vacuum
+end bnds
+end data
+end

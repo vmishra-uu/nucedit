@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NucEdit
+Comment=Editor for Serpent, MCNP, OpenMC, SCALE and SOURCES-4C inputs and outputs
+Exec=nucedit %F
+Icon=nucedit
+Terminal=false
+Categories=Development;TextEditor;Science;
+MimeType=text/plain;
