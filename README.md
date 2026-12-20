@@ -264,6 +264,14 @@ Field layouts differ between code versions (e.g. MCNP `PHYS`, Serpent lattice
 types 11–14). Entries link to the official manual, and you should treat
 that manual as authoritative.
 
+## Acknowledgement of AI assistance
+
+NucEdit was conceived, specified and directed by Vaibhav Mishra and developed with
+substantial help from Claude, an AI assistant made by Anthropic. Claude wrote most of the
+source code, the card-reference text, the documentation and the user manual, following
+Vaibhav's requirements and feedback. As with any software, check results against the
+official code manuals; see the accuracy note above.
+
 ## License
 
 NucEdit is released under the [MIT License](LICENSE). It is built on PyQt6 (GPL v3) and Qt 6

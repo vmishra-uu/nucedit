@@ -1052,7 +1052,8 @@ class MainWindow(QMainWindow):
                     "inputs and outputs, with a built-in card reference.<br><br>Reference text is condensed from the "
                     "codes' manuals; always check your code version's documentation.<br><br>"
                     "Released under the MIT License. Built with PyQt6 (GPL v3) and Qt 6 (LGPL v3); "
-                    "see THIRD-PARTY-NOTICES.md.")
+                    "see THIRD-PARTY-NOTICES.md.<br><br>"
+                    "Developed by Vaibhav Mishra with the help of Claude, an AI assistant by Anthropic.")
         box.exec()
 
     # ================================================================ session / events
