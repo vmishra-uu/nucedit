@@ -101,6 +101,12 @@ class MainWindow(QMainWindow):
         self.ref_dock.raise_()
         self.inspect_timer = QTimer(self, singleShot=True, interval=1800, timeout=self._inspect_current)
 
+        from nucedit.widgets.assistant import AssistantPanel
+        self.assistant = AssistantPanel(self, self.theme)
+        self.ai_dock = self._dock("CLAUDE", self.assistant, Qt.DockWidgetArea.RightDockWidgetArea)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.ai_dock, Qt.Orientation.Horizontal)  # own column
+        self.ai_dock.hide()
+
         self.fif = FindInFilesPanel(lambda: self.root_folder)
         self.fif.open_at.connect(self.open_file_at)
         self.fif_dock = self._dock("FIND IN FILES", self.fif, Qt.DockWidgetArea.BottomDockWidgetArea)
@@ -252,6 +258,7 @@ class MainWindow(QMainWindow):
         self._act(m, "Toggle Card Reference", lambda: self._toggle_dock(self.ref_dock), "Ctrl+Shift+R")
         self._act(m, "Toggle Find in Files Panel", lambda: self._toggle_dock(self.fif_dock))
         self._act(m, "Toggle Output Inspector", lambda: self._toggle_dock(self.insp_dock), "Ctrl+Shift+I")
+        self._act(m, "Toggle Claude Assistant", self.toggle_assistant, "Ctrl+Shift+L")
         m.addSeparator()
         sm = m.addMenu("Syntax")
         for lang in LANGUAGES:
@@ -325,6 +332,11 @@ class MainWindow(QMainWindow):
         self._act(m, "Search Card Reference…", self.search_reference, "Ctrl+Shift+F1" if not IS_MAC else "Ctrl+Alt+R")
         self._act(m, "Open User Reference Folder", self.open_user_ref_dir)
         self._act(m, "Reload User Reference Files", self.reload_reference)
+        m.addSeparator()
+        self._act(m, "Ask Claude…", self.toggle_assistant)
+        self._act(m, "Ask Claude about Selection", self.ask_claude_selection)
+        self._act(m, "Claude Assistant Settings…", lambda: self.assistant.open_settings())
+        m.addSeparator()
         self._act(m, "Keyboard Shortcuts", self.show_shortcuts)
         self._act(m, f"About {APP_NAME}", self.about)
 
@@ -338,6 +350,8 @@ class MainWindow(QMainWindow):
         ed.textChanged.connect(lambda e=ed: getattr(e.language, "is_output", False) and self.inspect_timer.start())
         ed.languageChanged.connect(lambda lang, e=ed: e is self.editor() and self._inspect_current(raise_dock=True))
         ed.definitionRequested.connect(self.goto_definition)
+        ed.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        ed.customContextMenuRequested.connect(lambda pos, e=ed: self._editor_menu(e, pos))
         ed.show_inlays = self.inlay_action.isChecked()
         ed.set_wrap(self.wrap_action.isChecked())
 
@@ -814,6 +828,47 @@ class MainWindow(QMainWindow):
                 self._insp_sized = True
             QTimer.singleShot(0, self._fix_tabbars)
 
+    # ================================================================ Claude assistant
+    def toggle_assistant(self):
+        if self.ai_dock.isVisible() and self.assistant.input.hasFocus():
+            self.ai_dock.hide()
+            return
+        first = str(self.settings.value("ai/dock_placed", "false")) != "true"
+        if first or self.ai_dock.isFloating() or self.ai_dock.geometry().x() < 0:
+            # first use, or a layout from an older version: give the chat its own column on the right
+            self.ai_dock.setFloating(False)
+            self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.ai_dock, Qt.Orientation.Horizontal)
+            self.settings.setValue("ai/dock_placed", "true")
+            first = True
+        self.ai_dock.show()
+        self.ai_dock.raise_()
+        if first or self.ai_dock.width() < 300:
+            self.resizeDocks([self.ai_dock], [min(460, max(380, self.width() // 4))], Qt.Orientation.Horizontal)
+        self.assistant.input.setFocus()
+        QTimer.singleShot(0, self._fix_tabbars)
+
+    def ask_claude_selection(self):
+        ed = self.editor()
+        if not ed or not ed.textCursor().hasSelection():
+            self.statusBar().showMessage("Select some text first", 3000)
+            return
+        self.toggle_assistant() if not self.ai_dock.isVisible() else self.ai_dock.raise_()
+        self.assistant.ask_about_selection(ed)
+
+    def show_assistant_plot(self, ins):
+        self.inspector.show_inspection(ins)
+        self.insp_dock.show()
+        self.insp_dock.raise_()
+        self.inspector.tabs.setCurrentIndex(0)
+
+    def _editor_menu(self, ed, pos):
+        menu = ed.createStandardContextMenu()
+        menu.addSeparator()
+        a = menu.addAction("Ask Claude about Selection", lambda: (self.tabs.setCurrentWidget(ed), self.ask_claude_selection()))
+        a.setEnabled(ed.textCursor().hasSelection())
+        menu.addAction("Ask Claude…", self.toggle_assistant)
+        menu.exec(ed.mapToGlobal(pos))
+
     # ================================================================ generators
     def insert_material(self, key=None, replace_card=False, name=None, number=None):
         from nucedit.widgets.material_dialog import MaterialDialog
@@ -892,6 +947,7 @@ class MainWindow(QMainWindow):
             ed.apply_theme(theme)
         self.reference.apply_theme(theme)
         self.inspector.apply_theme(theme)
+        self.assistant.apply_theme(theme)
         self.fs_model.setIconProvider(FileIcons(theme.accent))
         self.tree.viewport().update()
 
@@ -1085,6 +1141,7 @@ class MainWindow(QMainWindow):
                 if r == QMessageBox.StandardButton.Cancel or (r == QMessageBox.StandardButton.Save and not self.save(ed)):
                     e.ignore()
                     return
+        self.assistant.shutdown()
         self.settings.setValue("geometry", self.saveGeometry())
         self.settings.setValue("state", self.saveState())
         self.settings.setValue("open_files", [ed.path for ed in self.editors() if ed.path])
@@ -1225,6 +1282,26 @@ def _selftest(app) -> int:
         w = MainWindow()
         w.close()
         print("ok   output parser, main window")
+    except Exception:
+        failures += 1
+        traceback.print_exc()
+    try:
+        from nucedit import ai
+        from nucedit.ai import session as ai_session, tools as ai_tools
+        err = ai.sdk_error()
+        assert err is None, err
+        import anthropic
+        import keyring
+        keyring.get_keyring()
+        anthropic.Anthropic(api_key="sk-ant-selftest")
+        text = "    module csas5 will be called\n best estimate system k-eff 1.0 + or - 0.001\n"
+        ctx = ai_tools.ToolContext(buffers=[ai_tools.Buffer(key="untitled:x.out", name="x.out", path=None,
+                                                             lang_id="scale_out", text=text, active=True)])
+        out = ai_tools.execute("inspect_output", {"path": "x.out"}, ctx)
+        assert not out.is_error, out.text
+        assert not ai_tools.execute("statistics", {"values": [1, 2, 3], "errors": [0.1, 0.1, 0.1]}, ctx).is_error
+        ai_session.ChatSession().request_kwargs()
+        print(f"ok   Claude assistant (anthropic {anthropic.__version__}, keyring backend {type(keyring.get_keyring()).__name__})")
     except Exception:
         failures += 1
         traceback.print_exc()

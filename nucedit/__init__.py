@@ -5,5 +5,5 @@ go-to-definition and an output inspector for Serpent 2, MCNP, OpenMC (Python API
 SCALE 6.1/6.3 and SOURCES-4C.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 APP_NAME = "NucEdit"

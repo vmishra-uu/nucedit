@@ -1,7 +1,7 @@
 # Builds the macOS .dmg (Apple Silicon and Intel) and the Windows installer + portable zip.
 #
 # Run it by hand:  GitHub ▸ Actions ▸ "Build installers" ▸ Run workflow   (files appear under "Artifacts")
-# Or push a tag:   git tag v0.1.0 && git push origin v0.1.0
+# Or push a tag:   git tag v0.2.0 && git push origin v0.2.0
 #                  → builds everything and attaches the files to a GitHub Release for that tag.
 name: Build installers
 

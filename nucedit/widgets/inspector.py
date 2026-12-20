@@ -192,6 +192,11 @@ class OutputInspector(QWidget):
         self._worker.done.connect(self._finished)
         self._worker.start()
 
+    def show_inspection(self, ins):
+        """Show an inspection that does not come from a file (plots made by the Claude assistant)."""
+        self._editor = None
+        self._show(ins)
+
     def _finished(self, key, ins, err):
         if err is not None or ins is None:
             self.title.setText("Could not parse this file")

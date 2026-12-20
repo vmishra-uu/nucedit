@@ -7,8 +7,8 @@ dist/
 .venv/
 venv/
 
-# PyInstaller
-*.spec
+# PyInstaller (specs generated in the project root; packaging/nucedit.spec is ours and is tracked)
+/*.spec
 
 # OS / editors
 .DS_Store

@@ -10,6 +10,7 @@ handles Slurm job scripts and reads the output files of these codes.
 - Hover any card or value for an explanation; F1 opens the full reference entry.
 - Context-aware completion and snippets (e.g. a whole lattice grid from NX × NY).
 - An **Output Inspector** that plots and tabulates Serpent, MCNP, SCALE and SOURCES-4C results.
+- An optional **Claude assistant** that answers questions about your inputs and outputs, compares runs and plots results (uses your own Claude API key).
 - A material library, 18 themes, and installers for macOS and Windows.
 
 The full user manual is [`docs/NucEdit_User_Manual.pdf`](docs/NucEdit_User_Manual.pdf).
@@ -30,7 +31,7 @@ starting a second copy.
 
 ```bash
 cd nucedit
-python3 -m pip install -e .        # installs PyQt6 and the `nucedit` command
+python3 -m pip install -e .        # installs PyQt6, the Anthropic SDK, keyring and the `nucedit` command
 nucedit                            # or: python3 -m nucedit  [files or folder]
 nucedit --new-instance             # a separate window instead of reusing the running one
 nucedit --selftest                 # check every language and parser (exit code 0 = OK)
@@ -106,6 +107,42 @@ what you hover over, and parses them into the **Output Inspector**
 
 Files above 150,000 lines open without syntax colouring to stay responsive.
 Parsing runs in the background. Example outputs are in `examples/outputs/` and `examples/scale/` (the SCALE `.out` files there are synthetic, in the layout of real listings).
+
+## Claude assistant
+
+![The Claude assistant comparing k-eff over burn-up and plotting it in the Output Inspector](docs/images/assistant.png)
+
+View ▸ **Toggle Claude Assistant** (⌘⇧L) opens a chat panel where you can ask Claude about the
+files you have open or in the project folder, for example:
+
+- "Summarize the results in this output" or "Did the KENO run converge?"
+- "Compare the final k-eff of all `_res.m` files in this folder against the reference case"
+- "Plot Pu-239 against burn-up for these three cases"
+- "Why would this lattice card fail?" (select the lines and use **Ask Claude about Selection** from the
+  right-click menu)
+
+Claude works through NucEdit's own tools instead of reading raw files: it lists files, reads line
+ranges, searches, parses outputs with the same parsers as the Output Inspector, runs exact statistics
+(weighted means, fits, differences in pcm, z-scores), looks up cards in the reference, draws plots in
+the Output Inspector and proposes edits.
+
+**Your files stay under your control.** NucEdit asks before Claude reads any file or folder
+(*Allow*, *Allow all this chat*, *Deny*), and every edit Claude proposes is shown first and needs your
+OK. Approved file data is sent to Anthropic's Claude API. Check your organisation's rules before
+sharing export-controlled or confidential input decks. In settings you can instead let Claude read the
+open tabs and project folder without asking. Set the environment variable `NUCEDIT_DISABLE_AI=1` to
+remove the feature on a computer.
+
+**API key.** The assistant uses the Claude API with your own key, billed to your Claude Console
+account (a Claude.ai Pro/Max subscription does not cover it). Create a key at
+[platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) and paste it in Help ▸
+**Claude Assistant Settings…**. NucEdit stores it in the macOS Keychain or Windows Credential Manager;
+the `ANTHROPIC_API_KEY` environment variable takes priority if set. Settings also choose the model
+(Claude Sonnet 5.5 by default) and extended thinking. The panel footer shows the tokens used in the
+conversation.
+
+Claude can make mistakes. Its answers name the file (and line, when known) each number comes from,
+so check important numbers against the files.
 
 ## Themes and looks
 
@@ -218,6 +255,7 @@ shows its `mat` line.
 | Snippet fields | Tab / Shift+Tab, Enter to finish, Esc to leave |
 | Insert material from library | ⌘⌥M |
 | Toggle sidebar / reference panel / Output Inspector | ⌘K ⌘B / ⌘⇧R / ⌘⇧I |
+| Toggle Claude assistant | ⌘⇧L |
 | Word wrap / zoom | ⌥Z / ⌘= ⌘- ⌘0 |
 
 View ▸ **MCNP Line Limit** switches between 80 columns (MCNP5/X) and 128 columns (MCNP6.2+).
@@ -288,7 +326,7 @@ or let GitHub Actions build both (see below).
 
 ```bash
 ./packaging/build_macos.sh
-# → dist/NucEdit.app and dist/NucEdit-0.1.0-macos-arm64.dmg (x86_64 on an Intel Mac)
+# → dist/NucEdit.app and dist/NucEdit-0.2.0-macos-arm64.dmg (x86_64 on an Intel Mac)
 ```
 
 **Windows** (Python 3.10+ from python.org; for the installer also Inno Setup 6:
@@ -296,7 +334,7 @@ or let GitHub Actions build both (see below).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1
-# → dist\NucEdit-0.1.0-windows-x64-setup.exe and dist\NucEdit-0.1.0-windows-x64-portable.zip
+# → dist\NucEdit-0.2.0-windows-x64-setup.exe and dist\NucEdit-0.2.0-windows-x64-portable.zip
 ```
 
 Both scripts create a private build environment (`.build-venv`), run PyInstaller with
@@ -304,7 +342,7 @@ Both scripts create a private build environment (`.build-venv`), run PyInstaller
 
 **GitHub Actions.** `.github/workflows/build.yml` builds the Apple Silicon and Intel `.dmg` files and the
 Windows installer and zip. Start it from the Actions tab (the files appear as artifacts), or push a
-tag such as `v0.1.0` to also attach them to a GitHub Release. macOS minutes count extra against
+tag such as `v0.2.0` to also attach them to a GitHub Release. macOS minutes count extra against
 the free allowance of private repositories; public repositories build for free.
 
 **Unsigned builds.** Apps you build on your own computer open normally. Apps downloaded from the internet
@@ -347,7 +385,8 @@ nucedit/
   reference/          card reference data (serpent.py, mcnp.py, openmc.py, scale.py, sources4c.py)
                       + materials.py (material library, abundances, card generators)
   outputs/            output parsers (serpent_m.py, others.py, scale_out.py) + data model
-  widgets/            palette, find bar, panels, output inspector, plot widget
+  ai/                 Claude assistant: tools Claude can call (tools.py), conversation + API (session.py)
+  widgets/            palette, find bar, panels, output inspector, plot widget, assistant panel
   resources/          icon.png / icon.icns / icon.ico + UI svgs
 tools/make_icons.py   regenerates the icon files
 packaging/            nucedit.spec (PyInstaller), build_macos.sh, build_windows.ps1,
