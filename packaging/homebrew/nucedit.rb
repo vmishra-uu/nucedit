@@ -10,7 +10,7 @@
 cask "nucedit" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.2.0"
+  version "0.3.0"
   sha256 arm:   "REPLACE_WITH_SHA256_OF_ARM64_DMG",
          intel: "REPLACE_WITH_SHA256_OF_X86_64_DMG"
 

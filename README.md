@@ -10,6 +10,7 @@ handles Slurm job scripts and reads the output files of these codes.
 - Hover any card or value for an explanation; F1 opens the full reference entry.
 - Context-aware completion and snippets (e.g. a whole lattice grid from NX × NY).
 - An **Output Inspector** that plots and tabulates Serpent, MCNP, SCALE and SOURCES-4C results.
+- **Run Serpent, MCNP, SCALE, OpenMC and SOURCES-4C** on this computer or on SSH servers (directly or through Slurm), follow the output live and get the results back.
 - An optional **Claude assistant** that answers questions about your inputs and outputs, compares runs and plots results (uses your own Claude API key).
 - A material library, 18 themes, and installers for macOS and Windows.
 
@@ -31,7 +32,7 @@ starting a second copy.
 
 ```bash
 cd nucedit
-python3 -m pip install -e .        # installs PyQt6, the Anthropic SDK, keyring and the `nucedit` command
+python3 -m pip install -e .        # installs PyQt6, anthropic, keyring, paramiko and the `nucedit` command
 nucedit                            # or: python3 -m nucedit  [files or folder]
 nucedit --new-instance             # a separate window instead of reusing the running one
 nucedit --selftest                 # check every language and parser (exit code 0 = OK)
@@ -107,6 +108,45 @@ what you hover over, and parses them into the **Output Inspector**
 
 Files above 150,000 lines open without syntax colouring to stay responsive.
 Parsing runs in the background. Example outputs are in `examples/outputs/` and `examples/scale/` (the SCALE `.out` files there are synthetic, in the layout of real listings).
+
+## Running codes
+
+![A Serpent job running on a server, with its live output in the Jobs panel](docs/images/jobs.png)
+
+**Run ▸ Run Current File…** (⌘B) runs the open input with its code, on this computer or on a server you
+reach over SSH. **Run ▸ Run Again** (⌘⇧B) repeats the last run of that file without the dialog.
+
+| Code | Default command (editable per server) |
+|---|---|
+| Serpent 2 | `sss2 -omp {threads} {input}` (MPI: `mpirun -np N sss2 …`) |
+| MCNP | `mcnp6 i={input} o={stem}.o r={stem}.r tasks {threads}` |
+| SCALE | `scalerte {input}` (SCALE 6.1: set the executable to `batch6.1`) |
+| OpenMC | `openmc -s {threads}` in the input's folder, or `python3 script.py` for Python models |
+| SOURCES-4C | `sources4c`, with the input copied to `tape1` |
+
+- **This computer**: the code runs in the input's folder, and its output streams into the **Jobs** panel
+  (⌘⇧J). On macOS NucEdit uses your login shell's environment, so `PATH`, `SERPENT_DATA`, `DATAPATH` and
+  similar settings from `~/.zshrc` apply.
+- **A server**: NucEdit copies the input, plus the files it refers to (Serpent `include` files and other
+  quoted file names, MCNP `read file=`, SCALE `${INPDIR}` files, OpenMC XML), into a new folder under the
+  server's run folder. It then starts the job **directly** (a background process that keeps running when you
+  close NucEdit) or **through Slurm** (`sbatch`, with partition, time limit, nodes, account and extra `#SBATCH`
+  lines). It follows the log, and when the job ends it copies the new files back next to your input (or into
+  a sub-folder) and opens the main output in the Output Inspector. Restart files (`runtp*`, `*.r`) and very
+  large files are skipped by default.
+- **Jobs** shows each run's status, run time and live output, with **Cancel** (`kill`/`scancel`),
+  **Download**, **Open Output** and **Copy Path**. Server jobs are checked again when NucEdit starts.
+
+**Setting up a server.** Open **Run ▸ Servers…**, click **Add Server** and enter the host (or a `Host` alias
+from `~/.ssh/config`), user and run folder. Under **Codes and environment**, add the lines your jobs need,
+e.g. `export SERPENT_DATA=…`, `export DATAPATH=…` or `module load …`, and the executables if they are not
+on the `PATH`. **Test Connection** logs in and reports which codes and `sbatch` it can find.
+
+**Logging in.** NucEdit uses your SSH agent and keys (`~/.ssh/id_*` or a key file you choose), and asks for
+a password or key passphrase when needed. It can remember them in the system keychain. Jump hosts
+(`ProxyJump`) are supported. The first time you connect to a server, NucEdit shows its key fingerprint and
+asks you to trust it; trusted keys go to `~/.nucedit/known_hosts`. For password-free logins, create a key
+with `ssh-keygen` and copy it to the server with `ssh-copy-id user@server`.
 
 ## Claude assistant
 
@@ -256,6 +296,7 @@ shows its `mat` line.
 | Insert material from library | ⌘⌥M |
 | Toggle sidebar / reference panel / Output Inspector | ⌘K ⌘B / ⌘⇧R / ⌘⇧I |
 | Toggle Claude assistant | ⌘⇧L |
+| Run current file / run again / Jobs panel | ⌘B / ⌘⇧B / ⌘⇧J |
 | Word wrap / zoom | ⌥Z / ⌘= ⌘- ⌘0 |
 
 View ▸ **MCNP Line Limit** switches between 80 columns (MCNP5/X) and 128 columns (MCNP6.2+).
@@ -326,7 +367,7 @@ or let GitHub Actions build both (see below).
 
 ```bash
 ./packaging/build_macos.sh
-# → dist/NucEdit.app and dist/NucEdit-0.2.0-macos-arm64.dmg (x86_64 on an Intel Mac)
+# → dist/NucEdit.app and dist/NucEdit-0.3.0-macos-arm64.dmg (x86_64 on an Intel Mac)
 ```
 
 **Windows** (Python 3.10+ from python.org; for the installer also Inno Setup 6:
@@ -334,7 +375,7 @@ or let GitHub Actions build both (see below).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1
-# → dist\NucEdit-0.2.0-windows-x64-setup.exe and dist\NucEdit-0.2.0-windows-x64-portable.zip
+# → dist\NucEdit-0.3.0-windows-x64-setup.exe and dist\NucEdit-0.3.0-windows-x64-portable.zip
 ```
 
 Both scripts create a private build environment (`.build-venv`), run PyInstaller with
@@ -342,7 +383,7 @@ Both scripts create a private build environment (`.build-venv`), run PyInstaller
 
 **GitHub Actions.** `.github/workflows/build.yml` builds the Apple Silicon and Intel `.dmg` files and the
 Windows installer and zip. Start it from the Actions tab (the files appear as artifacts), or push a
-tag such as `v0.2.0` to also attach them to a GitHub Release. macOS minutes count extra against
+tag such as `v0.3.0` to also attach them to a GitHub Release. macOS minutes count extra against
 the free allowance of private repositories; public repositories build for free.
 
 **Unsigned builds.** Apps you build on your own computer open normally. Apps downloaded from the internet
@@ -386,7 +427,10 @@ nucedit/
                       + materials.py (material library, abundances, card generators)
   outputs/            output parsers (serpent_m.py, others.py, scale_out.py) + data model
   ai/                 Claude assistant: tools Claude can call (tools.py), conversation + API (session.py)
-  widgets/            palette, find bar, panels, output inspector, plot widget, assistant panel
+  run/                running codes: codes.py (commands, input files), profiles.py (servers),
+                      ssh.py (paramiko connections), jobs.py (local, direct and Slurm jobs)
+  widgets/            palette, find bar, panels, output inspector, plot widget, assistant panel,
+                      runpanel.py (Run dialog, Jobs panel, Servers dialog)
   resources/          icon.png / icon.icns / icon.ico + UI svgs
 tools/make_icons.py   regenerates the icon files
 packaging/            nucedit.spec (PyInstaller), build_macos.sh, build_windows.ps1,

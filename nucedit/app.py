@@ -8,7 +8,7 @@ from functools import partial
 
 from PyQt6.QtCore import QDir, QFileSystemWatcher, QSettings, Qt, QTimer
 from PyQt6.QtGui import QAction, QActionGroup, QFileSystemModel, QFont, QIcon, QKeySequence
-from PyQt6.QtWidgets import (QApplication, QDockWidget, QFileDialog, QInputDialog, QLabel, QMainWindow,
+from PyQt6.QtWidgets import (QApplication, QDialog, QDockWidget, QFileDialog, QInputDialog, QLabel, QMainWindow,
                              QMenu, QMessageBox, QTabWidget, QToolButton, QTreeView, QVBoxLayout, QWidget)
 
 from nucedit import APP_NAME, __version__
@@ -106,6 +106,12 @@ class MainWindow(QMainWindow):
         self.ai_dock = self._dock("CLAUDE", self.assistant, Qt.DockWidgetArea.RightDockWidgetArea)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.ai_dock, Qt.Orientation.Horizontal)  # own column
         self.ai_dock.hide()
+
+        from nucedit.widgets.runpanel import JobsPanel, RunController
+        self.runs = RunController(self)
+        self.jobs_panel = JobsPanel(self.runs)
+        self.jobs_dock = self._dock("JOBS", self.jobs_panel, Qt.DockWidgetArea.BottomDockWidgetArea)
+        self.jobs_dock.hide()
 
         self.fif = FindInFilesPanel(lambda: self.root_folder)
         self.fif.open_at.connect(self.open_file_at)
@@ -326,6 +332,13 @@ class MainWindow(QMainWindow):
         self._act(m, "Zoom In", lambda: self.set_font_size(self.font_size + 1), [K.ZoomIn, "Ctrl+="])
         self._act(m, "Zoom Out", lambda: self.set_font_size(self.font_size - 1), K.ZoomOut)
         self._act(m, "Reset Zoom", lambda: self.set_font_size(13), "Ctrl+0")
+
+        m = mb.addMenu("&Run")
+        self._act(m, "Run Current File…", self.run_current, "Ctrl+B")
+        self._act(m, "Run Again", self.run_again, "Ctrl+Shift+B")
+        m.addSeparator()
+        self._act(m, "Toggle Jobs Panel", lambda: self._toggle_dock(self.jobs_dock), "Ctrl+Shift+J")
+        self._act(m, "Servers…", self.edit_servers)
 
         m = mb.addMenu("&Help")
         self._act(m, "Card Reference for Word at Cursor", self.lookup_at_cursor, "F1")
@@ -828,6 +841,46 @@ class MainWindow(QMainWindow):
                 self._insp_sized = True
             QTimer.singleShot(0, self._fix_tabbars)
 
+    # ================================================================ running codes
+    def _runnable_editor(self):
+        ed = self.editor()
+        if not ed:
+            return None
+        if not ed.path or ed.document().isModified():
+            if not ed.path:
+                QMessageBox.information(self, "Run", "Save the file first: the code runs on the saved file.")
+            if not self.save(ed):
+                return None
+        if getattr(ed.language, "is_output", False):
+            QMessageBox.information(self, "Run", f"{ed.display_name()} is an output file. Open the input deck to run it.")
+            return None
+        return ed
+
+    def run_current(self):
+        from nucedit.widgets.runpanel import RunDialog
+        ed = self._runnable_editor()
+        if not ed:
+            return
+        dlg = RunDialog(self.runs, ed.path, ed.language.id, ed.toPlainText(), self)
+        if dlg.exec() == QDialog.DialogCode.Accepted:
+            self.runs.start(dlg.result_job, dlg.result_profile)
+
+    def run_again(self):
+        from nucedit.widgets.runpanel import run_with_last
+        ed = self._runnable_editor()
+        if ed and not run_with_last(self.runs, ed.path, ed.language.id):
+            self.run_current()
+
+    def show_jobs(self, jid=None):
+        self.jobs_dock.show()
+        self.jobs_dock.raise_()
+        if jid:
+            self.jobs_panel.select_job(jid)
+
+    def edit_servers(self):
+        from nucedit.widgets.runpanel import ServersDialog
+        ServersDialog(self.runs, self).exec()
+
     # ================================================================ Claude assistant
     def toggle_assistant(self):
         if self.ai_dock.isVisible() and self.assistant.input.hasFocus():
@@ -1141,6 +1194,9 @@ class MainWindow(QMainWindow):
                 if r == QMessageBox.StandardButton.Cancel or (r == QMessageBox.StandardButton.Save and not self.save(ed)):
                     e.ignore()
                     return
+        if not self.runs.shutdown():
+            e.ignore()
+            return
         self.assistant.shutdown()
         self.settings.setValue("geometry", self.saveGeometry())
         self.settings.setValue("state", self.saveState())
@@ -1302,6 +1358,19 @@ def _selftest(app) -> int:
         assert not ai_tools.execute("statistics", {"values": [1, 2, 3], "errors": [0.1, 0.1, 0.1]}, ctx).is_error
         ai_session.ChatSession().request_kwargs()
         print(f"ok   Claude assistant (anthropic {anthropic.__version__}, keyring backend {type(keyring.get_keyring()).__name__})")
+    except Exception:
+        failures += 1
+        traceback.print_exc()
+    try:
+        import paramiko
+        from nucedit.run import codes as run_codes, jobs as run_jobs, profiles as run_profiles, ssh as run_ssh  # noqa: F401
+        prof = run_profiles.Profile(name="x", kind="ssh", host="example.org", env_setup="export A=1")
+        for cid in run_codes.CODES:
+            job = run_jobs.Job(code=cid, input_name="deck.inp", launch="slurm", remote_dir="/tmp/run", threads=2, mpi=4)
+            job.command = run_jobs.make_command(job, prof, slurm=True)
+            assert job.command and "#SBATCH" in run_jobs.remote_script(job, prof)
+        assert paramiko.RSAKey.generate(1024).get_bits() == 1024     # exercises the cryptography backend
+        print(f"ok   running codes (paramiko {paramiko.__version__})")
     except Exception:
         failures += 1
         traceback.print_exc()

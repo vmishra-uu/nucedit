@@ -30,7 +30,7 @@ QT_EXCLUDES = [f"PyQt6.{m}" for m in (
     "QtTextToSpeech", "QtCharts", "QtDataVisualization", "QtGraphs")]
 
 
-def _license_files(roots=("PyQt6", "anthropic", "keyring")):
+def _license_files(roots=("PyQt6", "anthropic", "keyring", "paramiko")):
     """License texts of the bundled third-party packages (Apache-2.0 and others ask for them to be included)."""
     from importlib.metadata import PackageNotFoundError, distribution
     seen, out, todo = set(), [], list(roots)
